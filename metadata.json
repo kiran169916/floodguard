@@ -1,0 +1,5 @@
+{
+  "name": "FloodGuard",
+  "description": "An AI-powered flood detection, prediction, and early warning system with real-time sensor monitoring and automated alerts.",
+  "requestFramePermissions": []
+}
