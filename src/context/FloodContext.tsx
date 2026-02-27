@@ -1,3 +1,4 @@
+import API_URL from "../api";
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { Sensor, Alert, SensorDataPoint } from '../types';
 
@@ -23,18 +24,22 @@ export function FloodProvider({ children }: { children: React.ReactNode }) {
   const fetchData = useCallback(async () => {
     try {
       const [sensorRes, alertRes] = await Promise.all([
-        fetch('/api/sensor-data'),
-        fetch('/api/alerts')
-      ]);
-      const sensorData = await sensorRes.json();
-      const alertData = await alertRes.json();
-      
-      setSensors(sensorData.current);
-      setHistory(sensorData.history);
-      setAlerts(alertData);
-    } catch (error) {
-      console.error('Failed to fetch data', error);
-    }
+  fetch(`${API_URL}/api/sensor-data`),
+fetch(`${API_URL}/api/alerts`)
+]);
+
+const sensorData = await sensorRes.json();
+const alertData = await alertRes.json();
+
+setSensors(sensorData.current);
+setHistory(sensorData.history);
+setAlerts(alertData);
+
+
+} catch (error) {
+console.error('Failed to fetch data', error);
+}fetch(`${API_URL}/api/sensor-data`),
+fetch(`${API_URL}/api/alerts`)
   }, []);
 
   useEffect(() => {
@@ -64,10 +69,10 @@ export function FloodProvider({ children }: { children: React.ReactNode }) {
     };
 
     return () => socket.close();
-  }, [fetchData]);
+  } , [fetchData]);
 
   const updateSensor = async (id: string, level: number) => {
-    await fetch('/api/update-sensor', {
+    await fetch(`${API_URL}/api/update-sensor`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, level })
@@ -75,7 +80,7 @@ export function FloodProvider({ children }: { children: React.ReactNode }) {
   };
 
   const triggerAlert = async (sensor_id: string, message: string) => {
-    await fetch('/api/trigger-alert', {
+    await fetch('${API_URL}/api/trigger-alert', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ sensor_id, message })
@@ -83,7 +88,7 @@ export function FloodProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetSystem = async () => {
-    await fetch('/api/reset', { method: 'POST' });
+    await fetch('${API_URL}/api/reset', { method: 'POST' });
   };
 
   return (
